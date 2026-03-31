@@ -18,11 +18,14 @@ from pythoncom import VT_DISPATCH
 from pythoncom import VT_I4
 from pythoncom import VT_NULL
 from pythoncom import VT_R8
+from pythoncom import VT_BYREF
 from win32com.client import VARIANT
 
 from pyswx.api.base_interface import BaseInterface
 from pyswx.api.sldworks.interfaces.i_custom_property_manager import ICustomPropertyManager
 from pyswx.api.sldworks.interfaces.i_enum_bodies_2 import IEnumBodies2
+from pyswx.api.sldworks.interfaces.i_body2 import IBody2
+from pyswx.api.sldworks.interfaces.i_feature import IFeature
 from pyswx.api.sldworks.interfaces.i_math_transform import IMathTransform
 from pyswx.api.swconst.enumerations import SWBodyTypeE
 from pyswx.api.swconst.enumerations import SWComponentSolvingOptionE
@@ -40,7 +43,7 @@ class IComponent2(BaseInterface):
         self.com_object = com_object
 
     def __repr__(self) -> str:
-        return f"IComponent2({self.com_object})"
+        return f"IComponent2(name2 = {self.name2}, {self.com_object})"
 
     @property
     def component_reference(self) -> str:
@@ -279,6 +282,16 @@ class IComponent2(BaseInterface):
         in_value = VARIANT(VT_BOOL, value)
         self.com_object.Visible = in_value
 
+    @property
+    def first_feature(self) -> IFeature:
+        """
+        Gets the first feature in this component.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IComponent2~FirstFeature.html
+        """
+        return IFeature(self.com_object.FirstFeature)
+
     def add_property_extension(self, property_extension: int | float | str) -> int:
         """
         Adds a property extension to this component.
@@ -298,6 +311,35 @@ class IComponent2(BaseInterface):
         https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IComponent2~DeSelect.html
         """
         return bool(self.com_object.DeSelect)
+
+    def get_bodies2(self, body_type: SWBodyTypeE) -> List[IBody2]:
+        """
+        Gets bodies in this component.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IComponent2~GetBodies2.html
+        """
+        in_body_type = VARIANT(VT_I4, body_type.value)
+
+        com_objects = self.com_object.GetBodies2(in_body_type)
+        return [IBody2(com_object) for com_object in com_objects]
+
+    def get_bodies3(self, body_type: SWBodyTypeE) -> List[IBody2]:
+        """
+        Gets the solid, surface, or sheet metal bodies in this component.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IComponent2~GetBodies3.html
+        """
+        raise ValueError("The method cannot be called due to an error in the parameter types (the solution is unknown).")
+
+        in_body_type = VARIANT(VT_I4, body_type.value)
+        out_body_info = VARIANT(VT_ARRAY | VT_DISPATCH | VT_BYREF, None)
+        out_bodies = VARIANT(VT_ARRAY | VT_DISPATCH | VT_BYREF, None)
+
+        success = self.com_object.GetBodies3(in_body_type, out_body_info, out_bodies)
+        assert success
+        return [IBody2(out_body) for out_body in out_bodies]
 
     def enum_bodies3(self, body_type: SWBodyTypeE, visible_only: bool) -> IEnumBodies2:
         """

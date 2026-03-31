@@ -6,7 +6,7 @@ https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldw
 
 Status: 🔴
 """
-
+from pathlib import Path
 from typing import List
 
 from pythoncom import VT_BOOL
@@ -35,3 +35,13 @@ class IAssemblyDoc(BaseInterface):
 
         com_object = self.com_object.GetComponents(in_top_level_only)
         return [IComponent2(i) for i in com_object]
+
+    def get_path_name(self) -> Path:
+        """
+        Gets the full path name for this document, including the file name (like a IModelDoc2)
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~GetPathName.html
+        """
+        com_object = self.com_object.GetPathName
+        return Path(com_object)

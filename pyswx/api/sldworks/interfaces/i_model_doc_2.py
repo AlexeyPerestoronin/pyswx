@@ -16,9 +16,11 @@ from pythoncom import VT_BSTR
 from pythoncom import VT_BYREF
 from pythoncom import VT_I4
 from pythoncom import VT_R8
+from pythoncom import VT_BOOL
 from win32com.client import VARIANT
 
 from pyswx.api.base_interface import BaseInterface
+from pyswx.api.sldworks.interfaces.i_feature import IFeature
 from pyswx.api.sldworks.interfaces.i_configuration import IConfiguration
 from pyswx.api.sldworks.interfaces.i_configuration_manager import IConfigurationManager
 from pyswx.api.sldworks.interfaces.i_display_dimension import IDisplayDimension
@@ -40,6 +42,16 @@ class IModelDoc2(BaseInterface):
 
     def __repr__(self) -> str:
         return f"IModelDoc2({self.com_object})"
+
+    @property
+    def first_feature(self) -> IFeature:
+        """
+        Gets the first feature in the document.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~IFirstFeature.html
+        """
+        return IFeature(self.com_object.FirstFeature)
 
     @property
     def configuration_manager(self) -> IConfigurationManager:
@@ -313,9 +325,15 @@ class IModelDoc2(BaseInterface):
         """Obsolete. Superseded by IModelDoc2::ClearSelection2."""
         raise NotImplementedError
 
-    def clear_selection2(self):
-        """Clears the selection list."""
-        raise NotImplementedError
+    def clear_selection2(self, clear_all: bool):
+        """
+        Clears the selection list.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~ClearSelection2.html
+        """
+        in_clear_all = VARIANT(VT_BOOL, clear_all)
+        self.com_object.ClearSelection2(in_clear_all)
 
     def clear_undo_list(self):
         """Clears the undo list for this model document."""
@@ -923,10 +941,6 @@ class IModelDoc2(BaseInterface):
 
     def file_summary_info(self):
         """Displays the File Summary Information dialog box for this file."""
-        raise NotImplementedError
-
-    def first_feature(self):
-        """Gets the first feature in the document."""
         raise NotImplementedError
 
     def font_bold(self):
@@ -1543,10 +1557,6 @@ class IModelDoc2(BaseInterface):
 
     def i_feature_reference_curve(self):
         """Creates a reference curve feature from an array of curves."""
-        raise NotImplementedError
-
-    def i_first_feature(self):
-        """Gets the first feature in the document."""
         raise NotImplementedError
 
     def i_get_3rd_party_storage(self):

@@ -11,6 +11,7 @@ from pyswx.api.swconst.enumerations.sw_add_to_recent_document_list_e import SWAd
 from pyswx.api.swconst.enumerations.sw_app_notify_e import SWAppNotifyE
 from pyswx.api.swconst.enumerations.sw_application_type_e import SWApplicationTypeE
 from pyswx.api.swconst.enumerations.sw_assembly_load_components_e import SWAssemblyLoadComponentsE
+from pyswx.api.swconst.enumerations.sw_body_folder_feature_type_e import SWBodyFolderFeatureTypE
 from pyswx.api.swconst.enumerations.sw_body_type_e import SWBodyTypeE
 from pyswx.api.swconst.enumerations.sw_bom_configuration_anchor_type_e import SWBOMConfigurationAnchorTypeE
 from pyswx.api.swconst.enumerations.sw_cad_family_cfg_options_e import SWCADFamilyCfgOptionsE
