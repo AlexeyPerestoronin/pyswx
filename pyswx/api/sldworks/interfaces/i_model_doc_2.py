@@ -1020,9 +1020,15 @@ class IModelDoc2(BaseInterface):
         """Obsolete. Superseded by ISldWorks::GetColorTable."""
         raise NotImplementedError
 
-    def get_configuration_by_name(self):
-        """Gets the specified configuration."""
-        raise NotImplementedError
+    def get_configuration_by_name(self, name: str) -> IConfiguration:
+        """
+        Gets the specified configuration.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~GetConfigurationByName.html
+        """
+        configuration_com_object = self.com_object.GetConfigurationByName(name)
+        raise IConfiguration(configuration_com_object)
 
     def get_configuration_count(self):
         """Gets the number of configurations."""
