@@ -32,7 +32,7 @@ class IConfiguration(BaseInterface):
         self.com_object = com_object
 
     def __repr__(self) -> str:
-        return f"IConfiguration({self.com_object})"
+        return f"IConfiguration(name = '{self.name}')"
 
     @property
     def add_rebuild_save_mark(self) -> bool:

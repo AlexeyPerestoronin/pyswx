@@ -24,7 +24,7 @@ class IAssemblyDoc(BaseInterface):
 
     def __repr__(self) -> str:
         return f"IAssemblyDoc({self.com_object})"
-    
+
     @property
     def extension(self) -> IModelDocExtension:
         """

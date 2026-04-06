@@ -52,8 +52,8 @@ class IBodyFolder(BaseInterface):
         Reference:
         https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IBodyFolder~GetBodies.html
         """
-        com_objects = self.com_object.GetBodies
-        return [IBody2(com_object) for com_object in com_objects]
+        com_objects_bodies = self.com_object.GetBodies
+        return [IBody2(com_object) for com_object in com_objects_bodies] if com_objects_bodies else []
 
     def get_feature(self) -> IFeature:
         """
