@@ -14,6 +14,7 @@ from win32com.client import VARIANT
 
 from pyswx.api.base_interface import BaseInterface
 from pyswx.api.sldworks.interfaces.i_component_2 import IComponent2
+from pyswx.api.sldworks.interfaces.i_model_doc_extension import IModelDocExtension
 
 
 class IAssemblyDoc(BaseInterface):
@@ -23,6 +24,16 @@ class IAssemblyDoc(BaseInterface):
 
     def __repr__(self) -> str:
         return f"IAssemblyDoc({self.com_object})"
+    
+    @property
+    def extension(self) -> IModelDocExtension:
+        """
+        Gets the IModelDocExtension object, which also allows access to the model document (like a IModelDoc2).
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.imodeldoc2~extension.html
+        """
+        return IModelDocExtension(self.com_object.Extension)
 
     def get_components(self, top_level_only: bool) -> List[IComponent2]:
         """
@@ -45,3 +56,13 @@ class IAssemblyDoc(BaseInterface):
         """
         com_object = self.com_object.GetPathName
         return Path(com_object)
+
+    def clear_selection2(self, clear_all: bool):
+        """
+        Clears the selection list (like a IModelDoc2).
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~ClearSelection2.html
+        """
+        in_clear_all = VARIANT(VT_BOOL, clear_all)
+        self.com_object.ClearSelection2(in_clear_all)
