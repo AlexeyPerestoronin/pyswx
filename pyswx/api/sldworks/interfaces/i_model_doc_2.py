@@ -1020,15 +1020,17 @@ class IModelDoc2(BaseInterface):
         """Obsolete. Superseded by ISldWorks::GetColorTable."""
         raise NotImplementedError
 
-    def get_configuration_by_name(self, name: str) -> IConfiguration:
+    def get_configuration_by_name(self, configuration_name: str) -> IConfiguration:
         """
         Gets the specified configuration.
 
         Reference:
         https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~GetConfigurationByName.html
         """
-        configuration_com_object = self.com_object.GetConfigurationByName(name)
-        raise IConfiguration(configuration_com_object)
+        configuration_com_object = self.com_object.GetConfigurationByName(configuration_name)
+        if not configuration_com_object:
+            raise Exception(f"cannot detect '{configuration_name}'-configuration in '{self.get_path_name().stem}'-model")
+        return IConfiguration(configuration_com_object)
 
     def get_configuration_count(self):
         """Gets the number of configurations."""
@@ -2709,9 +2711,14 @@ class IModelDoc2(BaseInterface):
         """Shows the selected component."""
         raise NotImplementedError
 
-    def show_configuration(self):
-        """Obsolete. Superseded by IModelDoc2::ShowConfiguration2."""
-        raise NotImplementedError
+    def show_configuration2(self, configuration_name: str) -> bool:
+        """
+        Shows the named configuration by switching to that configuration and making it the active configuration.
+
+        Reference: https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~ShowConfiguration2.html
+        """
+        result = self.com_object.ShowConfiguration2(configuration_name)
+        return bool(result)
 
     def show_cosmetic_thread(self):
         """Shows the selected cosmetic thread."""
@@ -2935,18 +2942,6 @@ class IModelDoc2(BaseInterface):
     def split_open_segment(self):
         """Obsolete. Superseded by ISketchManager::SplitOpenSegment."""
         raise NotImplementedError
-
-    def show_configuration2(self, configuration_name: str) -> bool:
-        """
-        Shows the named configuration by switching to that configuration and making it the active configuration.
-
-        Reference:
-        https://help.solidworks.com/2021/english/api/sldworksapi/SOLIDWORKS.Interop.sldworks~SOLIDWORKS.Interop.sldworks.IModelDoc2~ShowConfiguration2.html
-        """
-        in_configuration_name = VARIANT(VT_BSTR, configuration_name)
-
-        com_object = self.com_object.ShowConfiguration2(in_configuration_name)
-        return bool(com_object)
 
     def toolbars(self):
         """Turns the specified SOLIDWORKS toolbars on and off."""

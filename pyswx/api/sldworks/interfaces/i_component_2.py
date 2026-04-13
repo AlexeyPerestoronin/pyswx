@@ -10,6 +10,7 @@ Status: 🔴
 from pathlib import Path
 from typing import TYPE_CHECKING
 from typing import List
+from typing import Optional
 
 from pythoncom import VT_ARRAY
 from pythoncom import VT_BOOL
@@ -191,14 +192,18 @@ class IComponent2(BaseInterface):
         self.com_object.PresentationTransform = in_value
 
     @property
-    def referenced_configuration(self) -> str:
+    def referenced_configuration(self) -> Optional[str]:
         """
         Gets or sets the active configuration used by this component.
 
         Reference:
         https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IComponent2~ReferencedConfiguration.html
         """
-        return self.com_object.ReferencedConfiguration
+        configuration_name = str(self.com_object.ReferencedConfiguration)
+        if configuration_name == '':
+            # if configuration hasn't name (empty name) that means the root model hasn't any configurations except 'Default'
+            return None
+        return configuration_name
 
     @referenced_configuration.setter
     def referenced_configuration(self, value: str) -> None:
