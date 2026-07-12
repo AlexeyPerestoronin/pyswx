@@ -54,3 +54,4 @@ from pyswx.api.swconst.enumerations.sw_select_type_e import SWSelectTypeE
 from pyswx.api.swconst.enumerations.sw_standard_view_e import SWStandardViewsE
 from pyswx.api.swconst.enumerations.sw_task_pane_tab_e import SWTaskPaneTabE
 from pyswx.api.swconst.enumerations.sw_user_preference_string_value_e import SWUserPreferenceStringValueE
+from pyswx.api.swconst.enumerations.sw_export_to_DWG_e import SWExportToDWG

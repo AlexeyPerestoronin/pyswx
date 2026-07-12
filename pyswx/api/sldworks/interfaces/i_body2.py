@@ -12,6 +12,7 @@ from typing import Optional
 
 from pyswx.api.base_interface import BaseInterface
 from pyswx.api.sldworks.interfaces.i_feature import IFeature
+from pyswx.api.sldworks.interfaces.i_face2 import IFace2
 
 from .i_math_transform import IMathTransform
 
@@ -66,7 +67,7 @@ class IBody2(BaseInterface):
         if result:
             return True, IMathTransform(math_transform_com)
         return False, None
-    
+
     def get_features(self) -> List[IFeature]:
         """
         Gets the features in this body in a multibody sheet metal part.
@@ -76,3 +77,23 @@ class IBody2(BaseInterface):
         """
         features = self.com_object.GetFeatures()
         return [IFeature(feature) for feature in features]
+
+    def get_first_face(self) -> IFace2:
+        """
+        Finds the first face in a body and returns the face.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IBody2~GetFirstFace.html
+        """
+        first_face = self.com_object.GetFirstFace()
+        return IFace2(first_face)
+
+    def get_faces(self) -> List[IFace2]:
+        """
+        Gets all of the faces on the body.
+
+        Reference:
+        https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IBody2~GetFaces.html
+        """
+        faces = self.com_object.GetFaces()
+        return [IFace2(face) for face in faces]
