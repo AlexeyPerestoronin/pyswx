@@ -36,6 +36,13 @@ class IBodyFolder(BaseInterface):
         """
         return SWBodyFolderFeatureTypE(self.com_object.Type)
 
+    @property
+    def name(self) -> str:
+        """
+        Gets name of the folder.
+        """
+        return self.get_feature().name
+
     def get_body_count(self) -> int:
         """
         Gets the number of bodies in the folder.
