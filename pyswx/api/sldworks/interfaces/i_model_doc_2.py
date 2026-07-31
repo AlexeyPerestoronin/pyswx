@@ -353,9 +353,9 @@ class IModelDoc2(BaseInterface):
 
     def show_configuration2(self, configuration_name: str) -> bool:
         """
-        Saves various aspects of a part (sheet metal, faces, loops, and annotation views) to one or more DXF/DWG files, preserving the specified file name. 
+        Shows the named configuration by switching to that configuration and making it the active configuration. 
 
-        Reference: https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IPartDoc~ExportToDWG2.html
+        Reference: https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDoc2~ShowConfiguration2.html
         """
         result = self.com_object.ShowConfiguration2(configuration_name)
         return bool(result)
